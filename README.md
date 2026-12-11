@@ -82,6 +82,17 @@ On the Mac, then moved to the server with health-dashboard's
 `.env.local` (Hevy key) and `data/` (Garmin sign-in token, sync record, logs)
 are git-ignored. They live on CT 208 only.
 
+## Versioning
+
+[SemVer](https://semver.org/), with an annotated `vX.Y.Z` tag for each release.
+The version also lives in `package.json` (and `package-lock.json`), which must
+match the tag. To release: move the Unreleased entries in `CHANGELOG.md` under
+`## [X.Y.Z] - YYYY-MM-DD`, update the compare links, run
+`npm version X.Y.Z --no-git-tag-version`, commit as `chore(release): vX.Y.Z`, tag
+with `git tag -a vX.Y.Z -m "vX.Y.Z"`, push, and create a GitHub Release with that
+changelog section as its notes (each entry joined onto one line). The server picks
+up a release with health-dashboard's `server/deploy.sh`.
+
 ## License
 
 [MIT](LICENSE)

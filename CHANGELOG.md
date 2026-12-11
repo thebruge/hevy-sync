@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- README: a Versioning section with the release steps.
+
 ## [0.2.2] - 2026-12-10
 
 ### Added
