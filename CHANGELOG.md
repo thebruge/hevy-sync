@@ -10,6 +10,12 @@ All notable changes to this project are documented here. The format follows
 
 - MIT license.
 
+### Changed
+
+- garmin-dashboard is now [health-dashboard](https://github.com/thebruge/health-dashboard):
+  the docs use its new name and the worker container's new name,
+  `health-worker`.
+
 ## [0.2.1] - 2026-11-02
 
 ### Fixed

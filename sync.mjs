@@ -29,8 +29,8 @@ const TOKENS_DIR = join(DATA, "garmin");
 const LEDGER = join(DATA, "ledger.json");
 const PROFILE_CACHE = join(DATA, "profile.json");
 const LOCK = join(DATA, ".sync.lock");
-const STATUS = join(DATA, "status.json");   // read by garmin-dashboard to show warnings
-const WORKOUTS = join(DATA, "workouts.json"); // read by garmin-dashboard for its Strength section
+const STATUS = join(DATA, "status.json");   // read by health-dashboard to show warnings
+const WORKOUTS = join(DATA, "workouts.json"); // read by health-dashboard for its Strength section
 
 // The merge choice from setup: fold Hevy's sets into the watch's own strength
 // activity, keeping its heart rate and training load.
@@ -61,7 +61,7 @@ function hevyClient() {
   return new HevyClient(key);
 }
 
-// The outcome of the last sync, for garmin-dashboard's warning banner.
+// The outcome of the last sync, for health-dashboard's warning banner.
 function writeStatus(fields) {
   try {
     mkdirSync(DATA, { recursive: true });
@@ -164,7 +164,7 @@ function lock() {
   process.on("SIGINT", () => process.exit(130));
 }
 
-// Every Hevy workout, compact, for garmin-dashboard's Strength section (read-only
+// Every Hevy workout, compact, for health-dashboard's Strength section (read-only
 // from Hevy; rewritten on each sync). Sets are [type, weight kg, reps].
 function saveWorkouts(all) {
   const out = all.map(w => ({

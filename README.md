@@ -22,8 +22,8 @@ Needs Hevy Pro (for the API key) and Node.js.
 ## Where it runs
 
 It runs on the
-[garmin-dashboard](https://github.com/thebruge/garmin-dashboard) server
-(CT 208), deployed alongside it at `/opt/hevy-sync` by garmin-dashboard's
+[health-dashboard](https://github.com/thebruge/health-dashboard) server
+(CT 208), deployed alongside it at `/opt/hevy-sync` by health-dashboard's
 `server/deploy.sh` (which also runs `npm ci`). Every refresh there runs the Hevy
 sync before the Garmin pull: at 7:00 and 19:00, and when you press Refresh on the
 dashboard or use the Raycast commands, which trigger the server.
@@ -38,10 +38,10 @@ Run them inside the worker container, from the Mac. Keep the single quotes:
 they stop your Mac's shell from eating the inner ones.
 
 ```sh
-ssh -t pve 'pct exec 208 -- docker exec -it garmin-worker sh -c "cd /app/hevy-sync && node sync.mjs status"'   # what's been synced
-ssh -t pve 'pct exec 208 -- docker exec -it garmin-worker sh -c "cd /app/hevy-sync && node sync.mjs check"'    # test the Hevy key and Garmin sign-in
-ssh -t pve 'pct exec 208 -- docker exec -it garmin-worker sh -c "cd /app/hevy-sync && node sync.mjs preview"'  # what a sync would do, changes nothing
-ssh -t pve 'pct exec 208 -- docker exec -it garmin-worker sh -c "cd /app/hevy-sync && node sync.mjs login"'    # sign in to Garmin again
+ssh -t pve 'pct exec 208 -- docker exec -it health-worker sh -c "cd /app/hevy-sync && node sync.mjs status"'   # what's been synced
+ssh -t pve 'pct exec 208 -- docker exec -it health-worker sh -c "cd /app/hevy-sync && node sync.mjs check"'    # test the Hevy key and Garmin sign-in
+ssh -t pve 'pct exec 208 -- docker exec -it health-worker sh -c "cd /app/hevy-sync && node sync.mjs preview"'  # what a sync would do, changes nothing
+ssh -t pve 'pct exec 208 -- docker exec -it health-worker sh -c "cd /app/hevy-sync && node sync.mjs login"'    # sign in to Garmin again
 ```
 
 `node sync.mjs sync` syncs and respects the 2-hour wait; with `--now` it skips
@@ -51,7 +51,7 @@ dashboard's Refresh does `--now`; the scheduled runs don't.
 
 ## Setup from scratch
 
-On the Mac, then moved to the server with garmin-dashboard's
+On the Mac, then moved to the server with health-dashboard's
 `server/deploy.sh --data`:
 
 1. `npm install`
@@ -64,7 +64,7 @@ On the Mac, then moved to the server with garmin-dashboard's
    it also asks for the code Garmin emails you. The renewable sign-in token is
    saved in `data/garmin/` and lasts about a year; syncs renew it without a code.
 4. Check: `node sync.mjs check`, then preview: `node sync.mjs preview`.
-5. Deploy with garmin-dashboard's `server/deploy.sh --data`, then delete
+5. Deploy with health-dashboard's `server/deploy.sh --data`, then delete
    `.env.local` and `data/` here.
 
 ## Files
@@ -74,8 +74,8 @@ On the Mac, then moved to the server with garmin-dashboard's
 | `sync.mjs` | The commands: login, check, preview, sync, status |
 | `lib/file-store.mjs` | The engine's ledger, kept in `data/ledger.json` |
 | `sync.sh` | Runs a sync with the right PATH and logs to `data/sync.log` (what the server runs) |
-| `data/status.json` | Outcome of the last sync, read by garmin-dashboard to show a warning (git-ignored) |
-| `data/workouts.json` | Every Hevy workout with sets and muscle groups, for garmin-dashboard's Strength section (git-ignored) |
+| `data/status.json` | Outcome of the last sync, read by health-dashboard to show a warning (git-ignored) |
+| `data/workouts.json` | Every Hevy workout with sets and muscle groups, for health-dashboard's Strength section (git-ignored) |
 
 ## Privacy
 
